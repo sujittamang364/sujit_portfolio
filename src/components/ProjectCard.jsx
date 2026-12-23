@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-
 export default function ProjectCard({ project, onOpen }) {
   const containerRef = useRef(null);
   const cursorRef = useRef(null);
@@ -87,7 +86,15 @@ export default function ProjectCard({ project, onOpen }) {
         ref={containerRef}
         type="button"
         className="project-media-button"
-        onClick={() => onOpen(project)}
+      onClick={() => {
+  const url = project.link?.trim();
+
+  if (url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  } else {
+    onOpen(project);
+  }
+}}
         onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -146,4 +153,5 @@ export default function ProjectCard({ project, onOpen }) {
     </article>
   );
 }
+
 

@@ -74,6 +74,7 @@ export function normalizeProject(project, index = 0) {
     deliverables: pointsSource.map((item) => item.toString().trim()).filter(Boolean),
     showPointsBelow: Boolean(project.showPointsBelow),
     published: project.published !== false,
+    link: (project.link || '').toString().trim(),
   };
 }
 

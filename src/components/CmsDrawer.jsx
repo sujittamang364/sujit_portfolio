@@ -20,6 +20,7 @@ function createEmptyDraft() {
     points: [],
     showPointsBelow: true,
     published: true,
+    link:'',
   };
 }
 
@@ -91,6 +92,7 @@ export default function CmsDrawer({
       points: [...normalized.points],
       showPointsBelow: normalized.showPointsBelow,
       published: normalized.published,
+      link: normalized.link || '',
     });
     setNewPoint('');
     setErrorMsg(null);
@@ -638,6 +640,27 @@ export default function CmsDrawer({
                     />
                   </label>
                 </div>
+                <label className="cms-field cms-link-field">
+  <span className="cms-field-label">
+    Live Project URL (Optional)
+  </span>
+
+  <input
+    type="url"
+    placeholder="https://your-live-project.com"
+    value={draft.link || ''}
+    onChange={(e) =>
+      setDraft((prev) => ({
+        ...prev,
+        link: e.target.value,
+      }))
+    }
+  />
+
+  <small>
+    Leave empty to open the project details popup.
+  </small>
+</label>
 
                 <div className="cms-field-row">
                   <label className="cms-field">

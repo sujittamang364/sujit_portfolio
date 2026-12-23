@@ -709,3 +709,40 @@
     flex-direction: column;
   }
 }
+/* Live Project URL Field */
+.cms-link-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cms-link-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: #181818;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.cms-link-field input::placeholder {
+  color: #777777;
+}
+
+.cms-link-field input:focus {
+  border-color: #c4f36b;
+  background: #202020;
+}
+
+.cms-link-field small {
+  color: #858585;
+  font-size: 12px;
+  line-height: 1.5;
+}
